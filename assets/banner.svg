@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="EscudoBanca BO banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#041F18"/>
+      <stop offset="50%" stop-color="#092E28"/>
+      <stop offset="100%" stop-color="#0B192C"/>
+    </linearGradient>
+    <linearGradient id="bo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="50%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <circle cx="1060" cy="70" r="145" fill="#10B981" fill-opacity="0.1"/>
+  <g transform="translate(86, 86)">
+    <rect x="0" y="0" width="136" height="136" rx="28" fill="#072920" stroke="#10B981" stroke-opacity="0.55" stroke-width="2"/>
+    <path d="M68 24 L106 38 V68 C106 94 89 111 68 118 C47 111 30 94 30 68 V38 Z" fill="#10B981" fill-opacity="0.2" stroke="#10B981" stroke-width="5"/>
+    <path d="M52 70 L63 81 L86 55" fill="none" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="260" y="136" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="800">
+    EscudoBanca BO
+  </text>
+  <rect x="260" y="152" width="380" height="5" rx="2.5" fill="url(#bo)"/>
+  <text x="260" y="190" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="22">
+    Open-source Android banking firewall, SSH/RAT blocker &amp; anti-trojan scanner
+  </text>
+  <g transform="translate(260, 220)" font-family="monospace" font-size="15" font-weight="600">
+    <rect x="0" y="0" width="174" height="34" rx="17" fill="#1E293B" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="87" y="22" text-anchor="middle" fill="#6EE7B7">Local VPN Firewall</text>
+    <rect x="188" y="0" width="154" height="34" rx="17" fill="#1E293B" stroke="#F43F5E" stroke-opacity="0.5"/>
+    <text x="265" y="22" text-anchor="middle" fill="#FDA4AF">SSH/RAT Blocker</text>
+    <rect x="356" y="0" width="166" height="34" rx="17" fill="#1E293B" stroke="#FACC15" stroke-opacity="0.5"/>
+    <text x="439" y="22" text-anchor="middle" fill="#FEF08A">Anti-Overlay/Clone</text>
+    <rect x="536" y="0" width="160" height="34" rx="17" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="616" y="22" text-anchor="middle" fill="#7DD3FC">Magic-Byte Check</text>
+  </g>
+</svg>
