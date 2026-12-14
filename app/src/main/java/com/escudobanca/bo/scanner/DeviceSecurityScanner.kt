@@ -41,9 +41,9 @@ object DeviceSecurityScanner {
         val riskyApps = apps.filter { it.riskLevel != RiskLevel.SAFE }
         val verifiedBanks = apps.filter { it.matchedBolivianBank != null && !it.isSuspectedBankClone }
 
-        var penalty = sysFindings.sumOf { it.level.penalty }
-        penalty += riskyApps.sumOf {
-            when (it.riskLevel) {
+        var penalty: Int = sysFindings.sumOf { it.level.penalty }
+        for (app in riskyApps) {
+            penalty += when (app.riskLevel) {
                 RiskLevel.CRITICAL -> 28
                 RiskLevel.HIGH -> 14
                 RiskLevel.MEDIUM -> 5
