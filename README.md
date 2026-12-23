@@ -66,3 +66,11 @@ gradle testDebugUnitTest assembleDebug
 ## Licencia
 
 Distribuido bajo licencia [MIT](LICENSE).
+
+## Limitaciones y seguridad
+
+El proyecto es un prototipo de inspección heurística, no una garantía contra fraude, malware o robo de credenciales. Las categorías de puerto son señales y no identifican por sí solas una amenaza. El inspector descarta longitudes inválidas y fragmentos IPv4 posteriores; no reensambla fragmentos ni interpreta extensiones IPv6. No reemplaza las medidas de seguridad del banco ni la validación en dispositivos.
+
+## Maintenance
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).

@@ -31,6 +31,16 @@ class SecurityEnginesTest {
     }
 
     @Test
+    fun packetInspectorRejectsInvalidLengthAndLaterFragments() {
+        val bytes = buildIpv4TcpPacket(intArrayOf(192, 0, 2, 1), 22)
+        assertEquals(null, PacketInspector.parseIpPacket(byteArrayOf(0x45), 40))
+        assertEquals(null, PacketInspector.parseIpPacket(bytes, bytes.size + 1))
+        assertEquals(null, PacketInspector.parseIpPacket(bytes, -1))
+        bytes[7] = 1
+        assertEquals(null, PacketInspector.parseIpPacket(bytes, bytes.size))
+    }
+
+    @Test
     fun packetInspectorDetectsSshAdbAndRatPorts() {
         val sshPkt = buildIpv4TcpPacket(intArrayOf(198, 51, 100, 7), 22)
         val sshRes = PacketInspector.parseIpPacket(sshPkt, sshPkt.size, nowMs = 1000L)
