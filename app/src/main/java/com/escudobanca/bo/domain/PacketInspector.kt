@@ -13,7 +13,7 @@ object PacketInspector {
     )
 
     fun parseIpPacket(buffer: ByteArray, length: Int, nowMs: Long = System.currentTimeMillis()): BlockedPacketInfo? {
-        if (length < 20 || buffer.isEmpty()) return null
+        if (length < 20 || length > buffer.size) return null
         val version = (buffer[0].toInt() ushr 4) and 0x0F
 
         return when (version) {
@@ -27,6 +27,9 @@ object PacketInspector {
         val ihl = (b[0].toInt() and 0x0F) * 4
         if (ihl < 20 || len < ihl + 4) return null
 
+        // Later IPv4 fragments do not contain a transport header at the IHL offset.
+        val fragmentOffset = ((b[6].toInt() and 0x1F) shl 8) or (b[7].toInt() and 0xFF)
+        if (fragmentOffset != 0) return null
         val protoNum = b[9].toInt() and 0xFF
         val proto = protocolName(protoNum) ?: return null
 
